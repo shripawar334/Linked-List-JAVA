@@ -101,6 +101,19 @@ public class Linked_list {
         tail=temp;
     }
 
+    static int search(int key){
+        node temp=head;
+        int i=0;
+        while(temp!=null){
+            if(temp.data==key){
+                return i;
+            }
+            temp=temp.next;
+            i++;
+        }
+        return -1;
+    }
+
     public static void main(String[] args) {
         Linked_list l1=new Linked_list();
         l1.add_first(2);
