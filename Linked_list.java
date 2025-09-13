@@ -10,10 +10,13 @@ public class Linked_list {
 
     }
 
-    static node head;
-    static node tail;
+    public static node head;
+    public static node tail;
+    public static int size;
+
     static void add_first(int data){
         node newnode=new node(data);
+        size++;
         if(head==null){
             head=tail=newnode;
             return;
@@ -23,6 +26,7 @@ public class Linked_list {
     }
     static void add_last(int data){
         node newnode=new node(data);
+        size++;
         if(head==null){
             head=tail=newnode;
             return;
@@ -51,6 +55,7 @@ public class Linked_list {
             return;
         }
         node temp=head;
+        size++;
         int i=0;
         node newnode=new node(data);
         while(i<idx-1){
@@ -61,6 +66,41 @@ public class Linked_list {
         temp.next=newnode;
     }
 
+    static void remove_first(){
+        if(size==0){
+            System.out.println("linked list is empty:");
+            System.out.println("sorry nothing to delete");
+            return;
+        }
+        else if(size==1){
+            head=tail=null;
+            size=0;
+            return;
+        }
+        size--;
+        head=head.next;
+    }
+
+    static void remove_last(){
+        if(size==0){
+            System.out.println("linked list is empty:");
+            System.out.println("sorry nothing to delete");
+            return;
+        }
+        else if(size==1){
+            head=tail=null;
+            size=0;
+            return;
+        }
+        size--;
+        node temp=head;
+        for(int i=0;i<size-1;i++){
+            temp=temp.next;
+        }
+        temp.next=null;
+        tail=temp;
+    }
+
     public static void main(String[] args) {
         Linked_list l1=new Linked_list();
         l1.add_first(2);
@@ -69,6 +109,10 @@ public class Linked_list {
         l1.add_last(4);
         l1.add(0, 5);
         l1.add(1, 6);
+        l1.add(1, 8);
+        l1.print();
+        System.out.println();
+        l1.remove_last();
         l1.print();
     }
 }
